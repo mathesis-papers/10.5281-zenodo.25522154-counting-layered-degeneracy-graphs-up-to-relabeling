@@ -1,0 +1,70 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 303368,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "dcf014dff054ee6f88cd93f5588a53c2d2af98806f36e7f492f9d15b4b45ae0d",
+      "sha256": "dcf014dff054ee6f88cd93f5588a53c2d2af98806f36e7f492f9d15b4b45ae0d"
+    },
+    "source": {
+      "bytes": 4090,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "c1f0c1b4d47c8aeda60506d54b7bdb9e1eee158dc9017cb785c11b28370e6eef",
+      "sha256": "c1f0c1b4d47c8aeda60506d54b7bdb9e1eee158dc9017cb785c11b28370e6eef"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "Kemp and Ramgoolam asked how to count degeneracy graphs without the repetitions in their description by partitions and compositions. For any fixed sequence of strictly increasing layer sizes, we give a finite sum over integer partitions. Each factor counts surjections between adjacent layers that intertwine the parent and child permutations. The same permutation must be used on both sides of an internal layer. For layer sizes 2, 3, 4, this reduces three descriptions to two graphs.",
+    "authors": [
+      {
+        "affiliation": "National University of Singapore and Chrono AI, Singapore",
+        "name": "Wenlin Zhang",
+        "orcid": "0009-0005-2414-7968"
+      },
+      {
+        "affiliation": "Independent research institute within Chrono AI, Singapore",
+        "name": "The Omega Institute"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 1,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "fe9b4a4d8c76a86c361affd2beaedcd96c9b25b9",
+      "url": "https://github.com/lean4human/L4H-20261211-212939-4F17-CountingLayeredDegeneracyGraphsUpToRelabeling/blob/fe9b4a4d8c76a86c361affd2beaedcd96c9b25b9/lean/proofs/proposition/Solution.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 303368,
+      "sha256": "dcf014dff054ee6f88cd93f5588a53c2d2af98806f36e7f492f9d15b4b45ae0d",
+      "url": "/api/v1/collected-papers/lean4human-919679b8e3b958240dea8ef5969c2224a76f67b5661802e7049ddb2da3854fba/files/pdf?version=1"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-22T08:13:49.118702625Z",
+    "record": "lean4human-919679b8e3b958240dea8ef5969c2224a76f67b5661802e7049ddb2da3854fba",
+    "repository_name": "10.5281-zenodo.25522154-counting-layered-degeneracy-graphs-up-to-relabeling",
+    "source": {
+      "bytes": 4090,
+      "sha256": "c1f0c1b4d47c8aeda60506d54b7bdb9e1eee158dc9017cb785c11b28370e6eef",
+      "url": "/api/v1/collected-papers/lean4human-919679b8e3b958240dea8ef5969c2224a76f67b5661802e7049ddb2da3854fba/files/source?version=1"
+    },
+    "title": "Counting layered degeneracy graphs up to relabeling",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-22T08:13:49.118702625Z",
+        "revision": "1",
+        "version": 1,
+        "version_label": null
+      }
+    ],
+    "work": "lean4human-919679b8e3b958240dea8ef5969c2224a76f67b5661802e7049ddb2da3854fba"
+  }
+}

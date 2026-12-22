@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\hypersetup{pdftitle={Counting layered degeneracy graphs up to relabeling},pdfauthor={Wenlin Zhang, The Omega Institute},pdfsubject={Mathematics, CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Counting layered degeneracy graphs up to relabeling}
+\author{Wenlin Zhang\thanks{National University of Singapore and Chrono AI, Singapore.
+\href{https://orcid.org/0009-0005-2414-7968}{ORCID 0009-0005-2414-7968}.}
+\and The Omega Institute\thanks{The Omega Institute is an independent research institute within Chrono AI.}}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Kemp and Ramgoolam asked how to count degeneracy graphs without the
+repetitions in their description by partitions and compositions.
+For any fixed sequence of strictly increasing layer sizes, we give a
+finite sum over integer partitions. Each factor counts surjections
+between adjacent layers that intertwine the parent and child permutations.
+The same permutation must be used on both sides of an internal layer.
+For layer sizes \(2,3,4\), this reduces three descriptions to two graphs.
+\end{abstract}
+
+\section{Which descriptions coincide?}
+
+A degeneracy graph records successive refinements of eigenspaces.
+We count its incidence structure.
+Take \(L\ge 1\) non-root layers \(V_1,\ldots,V_L\) of sizes
+\(0<D_1<\cdots<D_L\). Each vertex after the first layer has
+one parent in the preceding layer. Every vertex outside the final
+layer has a child. The common root above \(V_1\) is implicit.
+A shape retains the layers and parent relations and forgets vertex
+labels, sibling orders and eigenvalues.
+
+In the description of Kemp and Ramgoolam
+\cite[\S2.1, pp.~8--9]{KR}, the child counts on the first layer form a
+partition, and subsequent layers give compositions. They ask how to
+remove the remaining repetitions \cite[\S7.1, p.~25]{KR}.
+For instance, with sizes \(2,3,4\), the first counts are \(1,2\).
+The middle layer has one vertex with two children and two with one each.
+There are three positions for the branching vertex, but the last two are
+siblings. The two shapes are distinguished by whether that vertex itself
+has a sibling.
+
+More precisely, the parent maps \(f_i:V_{i+1}\to V_i\) are surjections.
+Every list of these maps can be put in the stated block order. When
+\(L>1\), sort \(V_1\) by increasing child count, allowing ties. At each
+step label the next layer in successive blocks of children in parent
+order, carrying along all later incidences. Conversely, a list of
+positive block lengths summing to the next width gives a parent map.
+Thus the block convention misses no shapes. Ramgoolam and
+Studzi\'nski \cite[\S2.1]{RS} make the role of the labeling explicit.
+Their determinant formula concerns a fixed labeled graph. Our count
+identifies two lists \(f,h\) precisely when there are permutations
+\(\sigma_i\) of the individual layers satisfying
+\[
+  h_i\sigma_{i+1}=\sigma_i f_i\qquad (1\le i<L).
+\]
+
+\section{The formula}
+
+For a partition \(\lambda\), let \(m_j(\lambda)\) count its parts of
+size \(j\) and put \(z_\lambda=\prod_j j^{m_j(\lambda)}m_j(\lambda)!\).
+Write \(C_\lambda\) for its parts, treating equal parts as distinct
+occurrences. For a part \(c\), let \(\ell(c)\) denote its size.
+For parent and child partitions \(\lambda,\mu\), respectively, set
+\[
+ F(\lambda,\mu)=
+ \sum_{S\subseteq C_\lambda}(-1)^{\#C_\lambda-\#S}
+ \prod_{b\in C_\mu}
+ \left(\sum_{\substack{c\in S\\ \ell(c)\mid\ell(b)}} \ell(c)\right).
+\]
+
+\begin{theorem}
+The number of shapes with layer sizes \(D_1,\ldots,D_L\) is
+\[
+ N(D_1,\ldots,D_L)=
+ \sum_{\lambda_1\vdash D_1,\ldots,\lambda_L\vdash D_L}
+ \frac{\displaystyle\prod_{i=1}^{L-1}F(\lambda_i,\lambda_{i+1})}
+      {\displaystyle\prod_{i=1}^{L}z_{\lambda_i}}.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix permutations \(p\) of a parent layer and \(q\) of its child layer,
+of cycle types \(\lambda,\mu\). To specify a map satisfying \(pf=fq\)
+on a child cycle of length \(k\), choose one vertex \(x\) there.
+Writing \(y=f(x)\) forces \(f(q^t x)=p^t y\). This defines the map
+consistently exactly when \(p^k y=y\). A parent cycle of length \(j\)
+therefore offers \(j\) choices if \(j\mid k\) and none otherwise.
+This is the single-cycle count for unrestricted functions in
+Harary and Palmer \cite[\S7, eq.~(6)]{HP}.
+
+Restrict the images to the parent cycles in \(S\). The choices on
+child cycles are independent, giving the product in \(F\). Every parent
+cycle hit by the map lies entirely in its image. Thus a map hitting
+exactly the cycles in \(T\) occurs with total weight
+\[
+ \sum_{T\subseteq S\subseteq C_\lambda}(-1)^{\#C_\lambda-\#S}.
+\]
+If a cycle is missed, toggling it in \(S\) cancels the terms in pairs.
+Otherwise the only term is \(1\). Hence \(F\) counts precisely the
+equivariant surjections.
+
+Now \(G=\prod_i\operatorname{Sym}(V_i)\) acts on lists of maps by
+\(f_i\mapsto\sigma_i f_i\sigma_{i+1}^{-1}\). A list is fixed precisely
+when \(\sigma_i f_i=f_i\sigma_{i+1}\) at every step. For a fixed tuple
+\(\sigma\) the choices of the maps are independent, giving the product
+of the \(F\)'s. The permutation of \(V_i\) occurs in both neighboring
+factors whenever \(1<i<L\), so separately averaging the factors would
+lose a compatibility condition.
+
+Count pairs of a list and a group element fixing it. Each orbit of
+size \(r\) contributes \(r(|G|/r)=|G|\) pairs, since the elements
+carrying a given list to any one of its images form a coset of the
+stabilizer. Divide the sum of fixed counts by \(|G|\).
+To count permutations of type \(\lambda_i\),
+arrange the labels in a row, cut into cycles in order of length, then
+divide out cyclic shifts and permutations of equal-length cycles.
+This gives \(D_i!/z_{\lambda_i}\) permutations.
+Grouping the average by these types gives the formula. For \(L=1\)
+every permutation fixes the unique empty list, so the average is one.
+\end{proof}
+
+\section{Why the middle layer matters}
+
+Take widths \(2,4,6\). The first pair alone has shapes \(1+3\) and
+\(2+2\). For the second pair, the two extra children beyond the
+required four can go to one vertex or to two. Multiplying the two counts
+would give four. The answer for the three layers is seven.
+
+For \(1+3\), each allocation type gives two shapes according to
+whether the single child of the first parent receives an extra child.
+Permutations of the other three siblings exhaust the remaining choices.
+For \(2+2\), putting both extras at one vertex gives one shape.
+Splitting them gives two more, according to whether the two recipients
+are siblings. Thus \(N(2,4,6)=4+3\).
+
+\paragraph{Formal verification.}
+The \href{https://github.com/lean4human/L4H-20261211-212939-4F17-CountingLayeredDegeneracyGraphsUpToRelabeling/blob/b4aef2b082112f1d53e2825410cd4e8af82dc579/lean/targets/proposition/Target.lean}{Lean4Human statement} and
+\href{https://github.com/lean4human/L4H-20261211-212939-4F17-CountingLayeredDegeneracyGraphsUpToRelabeling/blob/fe9b4a4d8c76a86c361affd2beaedcd96c9b25b9/lean/proofs/proposition/Solution.lean}{checked Lean proof} give the permutation sum
+multiplied through by the group order. The proof uses each cycle's
+least label to represent it. The conversion to partitions and the
+comparison with the block convention are given here.
+
+\paragraph{Acknowledgements.}
+Wenlin Zhang (\href{https://github.com/lean4human/L4H-20261211-212939-4F17-CountingLayeredDegeneracyGraphsUpToRelabeling/pull/2}{\texttt{@AlyciaBHZ}}) submitted the Lean proof
+with Codex (GPT-5) and prepared this note with Codex.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{KR} G. Kemp and S. Ramgoolam,
+\emph{Gauge-string duality, monomial bases and graph determinants},
+\href{https://arxiv.org/abs/2603.05259v2}{arXiv:2603.05259v2} (2026).
+\bibitem{RS} S. Ramgoolam and M. Studzi\'nski,
+\emph{Degeneracy graph determinants and higher-dimensional Young diagrams},
+\href{https://arxiv.org/abs/2610.20368v1}{arXiv:2610.20368v1} (2026).
+\bibitem{HP} F. Harary and E. Palmer,
+\emph{The power group of two permutation groups},
+Proc. Natl. Acad. Sci. USA \textbf{54} (1965), 680--682.
+\href{https://doi.org/10.1073/pnas.54.3.680}{doi:10.1073/pnas.54.3.680}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Wenlin Zhang and The Omega Institute.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
